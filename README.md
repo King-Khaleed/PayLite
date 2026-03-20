@@ -1,50 +1,164 @@
-# Welcome to your Expo app 👋
+# PayLite 💛
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+> Fast. Cheap. Yours.
 
-## Get started
+A premium Nigerian fintech mobile app for instant airtime and data top-up,
+built with React Native, Expo, and Supabase.
 
-1. Install dependencies
+---
 
-   ```bash
-   npm install
-   ```
+## Screenshots
 
-2. Start the app
+> Add screenshots here after taking them from your phone
 
-   ```bash
-   npx expo start
-   ```
+---
 
-In the output, you'll find options to open the app in a
+## Features
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- ⚡ Instant airtime top-up — MTN, Airtel, Glo, 9mobile
+- 📶 Data bundle purchase with live plans from VTpass
+- 💳 Wallet funding via Paystack
+- 🔒 Bank-grade security with Row Level Security (RLS)
+- 📋 Full transaction history with detail view
+- 🌙 Premium Gold + Black dark UI
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+---
 
-## Get a fresh project
+## Tech Stack
 
-When you're ready, run:
+| Layer            | Technology                 |
+| ---------------- | -------------------------- |
+| Framework        | React Native + Expo SDK 54 |
+| Navigation       | Expo Router (file-based)   |
+| Auth + Database  | Supabase                   |
+| VTU API          | VTpass                     |
+| Payments         | Paystack                   |
+| State Management | Zustand                    |
+| Animations       | React Native Reanimated    |
+| Secure Storage   | Expo SecureStore           |
 
-```bash
-npm run reset-project
+---
+
+## Architecture Highlights
+
+- **Atomic wallet operations** — wallet deduction and transaction logging
+  happen in a single PostgreSQL transaction. No double charges, ever.
+- **Edge Functions** — all VTpass and Paystack calls happen server-side.
+  API keys never touch the client.
+- **RLS enforced** — users can only read and write their own data,
+  enforced at the database level.
+- **Chunked SecureStore** — JWT tokens stored encrypted on device,
+  with automatic chunking for large session objects.
+
+---
+
+## Project Structure
+
+```
+paylite/
+├── app/
+│   ├── _layout.tsx          # Root layout + auth guard
+│   ├── splash.tsx           # Animated splash screen
+│   ├── onboarding.tsx       # 3-slide onboarding
+│   ├── (auth)/              # Login + Register
+│   ├── (tabs)/              # Dashboard, History, Account
+│   ├── airtime.tsx          # Buy airtime modal
+│   ├── data.tsx             # Buy data modal
+│   └── fund-wallet.tsx      # Fund wallet modal
+├── supabase/
+│   └── functions/           # Edge Functions (server-side)
+│       ├── buy-airtime/
+│       ├── buy-data/
+│       └── verify-payment/
+├── store/                   # Zustand global state
+├── lib/                     # Supabase client + utilities
+└── constants/               # Network detection + config
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+---
 
-## Learn more
+## Getting Started
 
-To learn more about developing your project with Expo, look at the following resources:
+### Prerequisites
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+- Node.js 18+
+- Expo Go app on Android
+- Supabase account
+- VTpass account
+- Paystack account
 
-## Join the community
+### Installation
 
-Join our community of developers creating universal apps.
+```bash
+git clone https://github.com/yourusername/paylite.git
+cd paylite
+npm install
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### Environment Variables
+
+Create a `.env.local` file in the root:
+
+```
+EXPO_PUBLIC_SUPABASE_URL=your_supabase_url
+EXPO_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+EXPO_PUBLIC_PAYSTACK_PUBLIC_KEY=your_paystack_public_key
+```
+
+### Run
+
+```bash
+npx expo start
+```
+
+Scan the QR code with Expo Go on your Android device.
+
+---
+
+## Database Schema
+
+- `profiles` — user info (name, phone)
+- `wallets` — one per user, balance with CHECK constraint >= 0
+- `transactions` — every financial event with full audit trail
+
+All tables have Row Level Security enabled.
+
+---
+
+## Security
+
+- JWT tokens stored in Expo SecureStore (encrypted)
+- Wallet balance only updated via server-side Edge Functions
+- Every transaction logged before VTpass call (prevents double spend)
+- Failed VTpass calls automatically reverse wallet deduction
+- Duplicate payment references rejected at database level
+
+---
+
+## Roadmap
+
+- [ ] Electricity bill payment
+- [ ] Cable TV subscription (DSTV, GOtv)
+- [ ] Saved beneficiaries
+- [ ] Transaction receipt sharing
+- [ ] Referral system
+- [ ] iOS support
+
+---
+
+## Author
+
+**Khalid Murtala** — The Web Wizard
+
+- GitHub: [@theweb3wizard](https://github.com/theweb3wizard)
+- Twitter/X: [@khalidx](https://twitter.com/@khalidx.dev)
+
+---
+
+## License
+
+MIT License — feel free to use this as a reference for your own projects.
+
+---
+
+> Built with Claude AI assistance + a lot of determination. 🚀

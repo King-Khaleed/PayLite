@@ -1,35 +1,112 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
+import { Tabs } from "expo-router";
+import { StyleSheet, Text, View } from "react-native";
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+function TabIcon({
+  label,
+  focused,
+  activeIcon,
+  inactiveIcon,
+}: {
+  label: string;
+  focused: boolean;
+  activeIcon: string;
+  inactiveIcon: string;
+}) {
+  return (
+    <View style={[styles.tabItem, focused && styles.tabItemFocused]}>
+      <Text style={styles.tabIcon}>{focused ? activeIcon : inactiveIcon}</Text>
+      <Text style={[styles.tabLabel, focused && styles.tabLabelFocused]}>
+        {label}
+      </Text>
+    </View>
+  );
+}
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
+export default function TabsLayout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
         headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
+        tabBarStyle: styles.tabBar,
+        tabBarShowLabel: false,
+      }}
+      initialRouteName="index"
+    >
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          tabBarIcon: ({ focused }) => (
+            <TabIcon
+              label="Home"
+              focused={focused}
+              activeIcon="⬛"
+              inactiveIcon="⬜"
+            />
+          ),
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="transactions"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          tabBarIcon: ({ focused }) => (
+            <TabIcon
+              label="History"
+              focused={focused}
+              activeIcon="▣"
+              inactiveIcon="▢"
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="account"
+        options={{
+          tabBarIcon: ({ focused }) => (
+            <TabIcon
+              label="Account"
+              focused={focused}
+              activeIcon="◉"
+              inactiveIcon="○"
+            />
+          ),
         }}
       />
     </Tabs>
   );
 }
+
+const styles = StyleSheet.create({
+  tabBar: {
+    backgroundColor: "#0A0A0A",
+    borderTopWidth: 1,
+    borderTopColor: "#1A1A1A",
+    height: 72,
+    paddingBottom: 0,
+    paddingTop: 0,
+  },
+  tabItem: {
+    alignItems: "center",
+    justifyContent: "center",
+    paddingVertical: 8,
+    paddingHorizontal: 16,
+    borderRadius: 12,
+    gap: 4,
+    minWidth: 70,
+  },
+  tabItemFocused: {
+    backgroundColor: "#1A1A00",
+  },
+  tabIcon: {
+    fontSize: 18,
+    color: "#F5C518",
+  },
+  tabLabel: {
+    fontSize: 11,
+    color: "#555555",
+    fontWeight: "500",
+  },
+  tabLabelFocused: {
+    color: "#F5C518",
+    fontWeight: "700",
+  },
+});
